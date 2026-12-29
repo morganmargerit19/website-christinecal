@@ -154,7 +154,14 @@ function jsonUnits() {
     const payload = structuredClone(fr);
     for (const k of PHOTOS) delete payload[k];
     if (payload.hero) delete payload.hero.photo;
-    out.push(jsonUnit(name, payload, NOTES[name] ?? '', (tr) => restore(payload, tr)));
+    // Qui suis-je : la description pour Google est traduite aussi. Les clés « meta » ne le sont
+    // jamais (KEEP) : elle passe donc à part, puis reprend sa place dans `meta.description`.
+    if (name === 'about') payload.googleDescription = fr.meta.description;
+    out.push(jsonUnit(name, payload, NOTES[name] ?? '', (tr) => {
+      const { googleDescription, ...page } = restore(payload, tr);
+      if (googleDescription) page.meta.description = googleDescription;
+      return page;
+    }));
   }
   const vids = readJson(path.join(DATA, 'videos.fr.json'));
   out.push(jsonUnit('videos', prune({
