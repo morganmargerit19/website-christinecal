@@ -892,5 +892,23 @@
   "es": "Inscripción",
   "it": "Iscrizione",
   "pl": "Zapisy"
+ },
+ "Version originale en français": {
+  "en": "Original French version",
+  "es": "Versión original en francés",
+  "it": "Versione originale in francese",
+  "pl": "Wersja oryginalna po francusku"
+ },
+ "Version vocale en anglais": {
+  "en": "English audio version",
+  "es": "Versión con audio en inglés",
+  "it": "Versione con audio in inglese",
+  "pl": "Wersja z angielską ścieżką dźwiękową"
+ },
+ "Piste audio anglaise créée par intelligence artificielle à partir de l'original en français. Cette traduction n'a pas été enregistrée par Christine CAL.": {
+  "en": "English audio track created with artificial intelligence from the original French recording. This translation was not recorded by Christine CAL.",
+  "es": "Pista de audio en inglés creada con inteligencia artificial a partir de la grabación original en francés. Esta traducción no ha sido grabada por Christine CAL.",
+  "it": "Traccia audio in inglese creata con l'intelligenza artificiale a partire dalla registrazione originale in francese. Questa traduzione non è stata registrata da Christine CAL.",
+  "pl": "Angielska ścieżka dźwiękowa stworzona przez sztuczną inteligencję na podstawie oryginalnego nagrania w języku francuskim. To tłumaczenie nie zostało nagrane przez Christine CAL."
  }
 }

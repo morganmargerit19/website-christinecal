@@ -70,8 +70,13 @@ const alt = (l: string) => '§' + site + base + (l === 'fr' ? '' : '/' + l) + pa
 
       // Vidéos : l'iframe n'est chargée qu'au clic
       for (const a of document.querySelectorAll<HTMLAnchorElement>('a[data-yt]')) {
+        const poster = [...a.childNodes];
+        const img = a.querySelector('img');
+        const versions = [...(a.closest('.video')?.querySelectorAll<HTMLAnchorElement>('a[data-version]') ?? [])];
+
         a.addEventListener('click', (ev) => {
           ev.preventDefault();
+          if (!a.hasAttribute('href')) return; // déjà en lecture
           const f = document.createElement('iframe');
           // data-cc : langue des sous-titres à afficher d'office (ex. « en » plutôt que le français)
           const cc = a.dataset.cc ? `&cc_load_policy=1&cc_lang_pref=${a.dataset.cc}&hl=${a.dataset.cc}` : '';
@@ -81,7 +86,26 @@ const alt = (l: string) => '§' + site + base + (l === 'fr' ? '' : '/' + l) + pa
           f.allowFullscreen = true;
           a.replaceChildren(f);
           a.removeAttribute('href');
-        }, { once: true });
+        });
+
+        // Version originale / version vocale anglaise : la vignette, le lien et la vidéo
+        // changent ; une lecture en cours s'arrête (l'iframe est retirée).
+        const choose = (v: HTMLAnchorElement) => {
+          if (a.dataset.yt === v.dataset.version) return;
+          a.dataset.yt = v.dataset.version;
+          if (v.dataset.cc) a.dataset.cc = v.dataset.cc; else delete a.dataset.cc;
+          a.href = v.href;
+          a.replaceChildren(...poster);
+          if (img) img.src = `https://i.ytimg.com/vi/${v.dataset.version}/hqdefault.jpg`;
+          for (const o of versions) o.setAttribute('aria-pressed', String(o === v));
+        };
+        for (const v of versions) {
+          v.setAttribute('role', 'button');
+          v.setAttribute('aria-pressed', String(v.dataset.version === a.dataset.yt));
+          v.removeAttribute('aria-current');
+          v.addEventListener('click', (ev) => { ev.preventDefault(); choose(v); });
+          v.addEventListener('keydown', (ev) => { if (ev.key === ' ') { ev.preventDefault(); choose(v); } });
+        }
       }
 
       // Diaporamas

@@ -4,10 +4,14 @@
  * n'est chargée qu'au clic (vie privée, rapidité). Sans JavaScript, ou sur la
  * copie à partager, le lien ouvre la vidéo sur YouTube.
  * Avec `cover` (jaquette DVD) : jaquette à côté + mention de droits Debowska.
+ * Si `videos.fr.json` › `anglais` donne une version anglaise de `id` : deux choix sous
+ * l'image (original français / version vocale anglaise) et la mention de la piste audio
+ * créée par IA. Le changement de version est géré dans layouts/Base.astro.
  */
 import { isArtifact, u } from '../lib/site';
 import Icon from './Icon.astro';
-import { hasTr, localDate, tr } from '../lib/i18n';
+import { hasTr, lang, localDate, tr, withLang } from '../lib/i18n';
+import videosData from '../../src/data/videos.fr.json';
 interface Props {
   id: string; title?: string; meta?: string; credit?: 'debowska'; cover?: string; coverAlt?: string;
   size?: 'normal' | 'large';
@@ -15,9 +19,23 @@ interface Props {
   half?: boolean;
 }
 const { id, title, meta, credit, cover, coverAlt, half = false } = Astro.props;
-const watch = `https://www.youtube.com/watch?v=${id}`;
 /** Vidéos dont on affiche d'office d'autres sous-titres. Mont Shasta, avril 2019 : l'anglais, pas le français (retours du 26/10). */
 const CAPTIONS: Record<string, string> = { 'ouTq-jp9NgM': 'en' };
+/** Version vocale anglaise (sous-titres incrustés dans l'image : jamais de `data-cc`). */
+const english = (videosData as { anglais?: Record<string, string> }).anglais?.[id] || undefined;
+/** Version affichée d'abord : l'anglaise sur les pages /en/, l'original ailleurs. */
+const current = english && lang() === 'en' ? english : id;
+const watch = (v: string) => `https://www.youtube.com/watch?v=${v}`;
+const versions = english
+  ? [
+      { id, hreflang: 'fr', label: tr('Version originale en français') },
+      { id: english, hreflang: 'en', label: tr('Version vocale en anglais') },
+    ]
+  : [];
+/** Mention de la piste audio : langue de la page, puis l'anglais (le français sur les pages anglaises). */
+const AI_NOTE = "Piste audio anglaise créée par intelligence artificielle à partir de l'original en français. Cette traduction n'a pas été enregistrée par Christine CAL.";
+const second = lang() === 'en' ? 'fr' : 'en';
+const FrameCol = english ? 'div' : Fragment;
 /** « Juin 2017 · 10 min 42 », « Interview du 11 avril 2017 par … » dans la langue de la page. */
 const localMeta = (m: string) => {
   if (hasTr(m)) return tr(m);
@@ -28,21 +46,30 @@ const localMeta = (m: string) => {
 ---
 <figure class:list={['video', { 'video--dvd': cover, 'video--half': half }]}>
   <div class={cover ? 'frame-row' : undefined}>
-    <a class="frame" href={watch} data-yt={isArtifact ? undefined : id} data-cc={CAPTIONS[id]} target="_blank" rel="noopener" aria-label={title ? tr('Voir la vidéo « {t} »', { t: title }) : tr('Voir la vidéo')}>
-      <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" onerror="this.remove()" />
+    <FrameCol {...(english ? { class: 'frame-col' } : {})}>
+    <a class="frame" href={watch(current)} data-yt={isArtifact ? undefined : current} data-cc={CAPTIONS[current]} target="_blank" rel="noopener" aria-label={title ? tr('Voir la vidéo « {t} »', { t: title }) : tr('Voir la vidéo')}>
+      <img src={`https://i.ytimg.com/vi/${current}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" onerror="this.remove()" />
       <span class="play" aria-hidden="true"><Icon name="play" /></span>
     </a>
+    {english && (
+      <div class="versions" role="group" aria-label={title}>
+        {versions.map((v) => <a href={watch(v.id)} hreflang={v.hreflang} data-version={isArtifact ? undefined : v.id} data-cc={CAPTIONS[v.id]} aria-current={v.id === current ? 'true' : undefined} target="_blank" rel="noopener">{v.label}</a>)}
+      </div>
+    )}
+    </FrameCol>
     {cover && (
       <figure class="sleeve"><img src={u(cover)} alt={coverAlt || (title ? tr('Jaquette du DVD « {t} »', { t: title }) : tr('Jaquette du DVD'))} loading="lazy" /></figure>
     )}
   </div>
-  {(title || meta || credit) && (
+  {(title || meta || credit || english) && (
     <figcaption>
       {title && <span class="vt">{title}</span>}
       {meta && <span class="label">{localMeta(meta)}</span>}
       {credit === 'debowska' && (
         <span class="credit">{tr('DVD DEBOWSKA avec Autorisation exceptionnelle de diffusion de Konstanty UDALA DEBOWSKA en hommage à son épouse Malgorzata Debowska.')} <a href="https://www.debowska.fr/" target="_blank" rel="noopener">{tr('Visiter son site')}</a></span>
       )}
+      {english && <span class="credit">{tr(AI_NOTE)}</span>}
+      {english && <span class="credit" lang={second}>{withLang(second, () => tr(AI_NOTE))}</span>}
     </figcaption>
   )}
 </figure>
