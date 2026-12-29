@@ -154,11 +154,12 @@ function jsonUnits() {
     const payload = structuredClone(fr);
     for (const k of PHOTOS) delete payload[k];
     if (payload.hero) delete payload.hero.photo;
-    // Qui suis-je : la description pour Google est traduite aussi. Les clés « meta » ne le sont
-    // jamais (KEEP) : elle passe donc à part, puis reprend sa place dans `meta.description`.
-    if (name === 'about') payload.googleDescription = fr.meta.description;
+    // Qui suis-je : le titre et la description pour Google sont traduits aussi. Les clés « meta »
+    // ne le sont jamais (KEEP) : ils passent donc à part, puis reprennent leur place dans `meta`.
+    if (name === 'about') Object.assign(payload, { googleTitle: fr.meta.title, googleDescription: fr.meta.description });
     out.push(jsonUnit(name, payload, NOTES[name] ?? '', (tr) => {
-      const { googleDescription, ...page } = restore(payload, tr);
+      const { googleTitle, googleDescription, ...page } = restore(payload, tr);
+      if (googleTitle) page.meta.title = googleTitle;
       if (googleDescription) page.meta.description = googleDescription;
       return page;
     }));
