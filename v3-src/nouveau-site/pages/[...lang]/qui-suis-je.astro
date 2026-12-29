@@ -62,7 +62,7 @@ const portrait = (about.hero as { photo?: string }).photo || '/images/wp/ccal-po
     {/* Retours du 28/10 : l'ancienne photo en rectangle à gauche, le titre à droite sur 2 lignes,
         un peu plus petit. La nouvelle photo (christine-2026.jpg) est sur la page Mission. */}
     <div class="wrap split split--portrait">
-      <figure class="framed hero-portrait"><img src={u(portrait)} alt={tr('Portrait de Christine CAL')} fetchpriority="high" /></figure>
+      <figure class="framed hero-portrait hero-portrait--fondu"><img src={u(portrait)} alt={tr('Portrait de Christine CAL')} fetchpriority="high" /></figure>
       <div class="txt">
         <p class="eyebrow">{about.hero.eyebrow}</p>
         <h1 id="titre" class="h1--two" set:html={about.hero.title.replace(/\s+(en contact\b|in contact\b|en contacto\b|in contatto\b|w kontakcie\b)/, '<br />$1')} />

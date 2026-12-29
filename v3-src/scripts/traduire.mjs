@@ -55,6 +55,7 @@ Glossary (always use these):
 - Intra-Terrestres / les Intra → Inner-Earth Beings | Intraterrestres | Intraterrestri | istoty z wnętrza Ziemi ; Telosiens → Telosians | Telosianos | Telosiani | Telosianie
 - Mont Shasta → Mount Shasta | Monte Shasta | Monte Shasta | Góra Shasta
 - « Invitation au discernement et aux questionnements - Respect de la libre pensée » → "An invitation to discernment and questioning — Respect for free thought" | "Invitación al discernimiento y al cuestionamiento — Respeto del libre pensamiento" | "Invito al discernimento e agli interrogativi — Rispetto del libero pensiero" | "Zaproszenie do rozeznania i zadawania pytań — Szacunek dla wolnej myśli"
+- Expert-comptable / expert comptable (Christine's former profession), when the target language is English: always exactly "expert-comptable (the French equivalent of a CPA)", in every page and fiche. Adapt only the article ("an expert-comptable…") and the capital letter at the start of a sentence. Never "accountant", "chartered accountant" or "C.P.A.", and never say that she is or was "a CPA" (a regulated American title).
 Keep unchanged: personal names, TELOS, AGARTHA, DEBOWSKA, Studio Margerit, "Let's go!", English phrases already in English. Book titles: keep the original title and add a short translation in parentheses when useful.
 
 Quotation marks: English “…”, Spanish and Italian «…», Polish „…”.
